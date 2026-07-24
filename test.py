@@ -231,7 +231,7 @@ class HabitTrackerGUI:
         self.lbl_dashboard.config(text=summary_text, font=("Courier",9,"bold"))   
     def refresh_table(self):
         """Clears and repopulates the Treeview from the manager's data """
-        for row in self.tree.get_children:
+        for row in self.tree.get_children():
             self.tree.delete(row)
             for h in self.manager.habits:
                 self.tree.insert("","end", values=(h.date,h.sleep,h.water,h.exercise))
