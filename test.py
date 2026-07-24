@@ -85,11 +85,11 @@ class Manager:
             with open(self.filename, "r") as f:
                 raw_data = json.load(f)
                 for items in raw_data:
-                    habit_obj = habit(
-                        item["date"], item["sleep"], item["exercise"]
+                    habit_obj = Habit(
+                        items["date"], items["sleep"],items["water"], items["exercise"]
                     )
                     self.habits.append(habit_obj)
-                    self.dates_set.add(item["date"])
+                    self.dates_set.add(items["date"])
         except (json.JSONDecodeError, KeyError):
             messagebox.showwarning(
                 "Corrupted File", "Data file was unreadable. Starting clean."
