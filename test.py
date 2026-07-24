@@ -233,7 +233,7 @@ class HabitTrackerGUI:
         """Clears and repopulates the Treeview from the manager's data """
         for row in self.tree.get_children():
             self.tree.delete(row)
-            for h in self.manager.habits:
+        for h in self.manager.habits:
                 self.tree.insert("","end", values=(h.date,h.sleep,h.water,h.exercise))
 
     def clear_entries(self):
