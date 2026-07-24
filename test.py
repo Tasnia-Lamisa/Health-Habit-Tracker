@@ -163,7 +163,7 @@ class HabitTrackerGUI:
         self.tree.pack(fill="both",expand=True)
 
         self.stats_frame =ttk.LabelFrame(self.root,text="NumPy statistics Dashboard",padding=10)
-        self.stats_frame.pack=(fill="x",padx=15,pady=10)
+        self.stats_frame.pack(fill="x",padx=15,pady=10)
         self.lbl_dashboard=ttk.Label(self.stats_frame,text="No stats yet. Click'View Stats'.",font=("Arial",10,"italic"),justify="left",)
         self.lbl_dashboard.pack(anchor="w")
 
