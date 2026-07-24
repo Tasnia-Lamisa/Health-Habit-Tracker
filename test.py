@@ -100,7 +100,7 @@ class HabitTrackerGUI:
         self.root = root
         self.root.title("Health Habit Tracker")
         self.root.geometry("720x560")
-        self.root.resizeable(False, False)
+        self.root.resizable(False, False)
 
         self.manager = Manager()
 
@@ -111,7 +111,7 @@ class HabitTrackerGUI:
             "Exercise (Minutes):",
         )
 
-        self.create_widgets()
+        self.create_widget()
         self.refresh_table()
     def create_widget(self):
         input_frame = ttk.LabelFrame(self.root, text="Log Daily Metrics" , padding=10)
@@ -140,9 +140,9 @@ class HabitTrackerGUI:
         btn_frame = ttk.Frame(input_frame)
         btn_frame.grid(row=2,column=0,columnspan=4, pady=10)
         self.btn_add= ttk.Button(btn_frame,text="Add Record", command=self.handle_add)
-        self.btn_add.pack(side="Left",padx=5)
+        self.btn_add.pack(side="left",padx=5)
         self.btn_delete=ttk.Button(btn_frame,text="Delete Selected",command=self.handle_delete)
-        self.btn_delete.pack(side="Left",padx=5)
+        self.btn_delete.pack(side="left",padx=5)
         self.btn_clear=ttk.Button(btn_frame,text="Clear Feilds",command=self.clear_entries)
         self.btn_clear.pack(side="left",padx=5)
         self.btn_stats=ttk.Button(btn_frame,text="View Stats",command=self.handle_stats)
