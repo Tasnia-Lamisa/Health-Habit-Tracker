@@ -220,7 +220,7 @@ class HabitTrackerGUI:
             return
         summary_text=(
             f"Avg Sleep:{metrics['avg_sleep']:.2f} hrs | "
-            f"Max Sleep":{metrics['max_sleep']:.1f} hrs | "
+            f"Max Sleep:{metrics['max_sleep']:.1f} hrs | "
             f"Sleep std dev:{metrics['std_sleep']:.2f}\n"
             f"Avg water:{metrics['avg_water']:.2f} L | "
             f"Max water:{metrics['max_water']:.1f} L \n"
