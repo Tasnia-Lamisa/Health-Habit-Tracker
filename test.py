@@ -100,7 +100,7 @@ class HabitTrackerGUI:
         self.root = root
         self.root.title("Health Habit Tracker")
         self.root.geometry("720x560")
-        self.root.resizeable(False, False)
+        self.root.resizable(False, False)
 
         self.manager = Manager()
 
@@ -111,7 +111,7 @@ class HabitTrackerGUI:
             "Exercise (Minutes):",
         )
 
-        self.create_widgets()
+        self.create_widget()
         self.refresh_table()
     def create_widget(self):
         input_frame = ttk.LabelFrame(self.root, text="Log Daily Metrics" , padding=10)
@@ -140,9 +140,9 @@ class HabitTrackerGUI:
         btn_frame = ttk.Frame(input_frame)
         btn_frame.grid(row=2,column=0,columnspan=4, pady=10)
         self.btn_add= ttk.Button(btn_frame,text="Add Record", command=self.handle_add)
-        self.btn_add.pack(side="Left",padx=5)
+        self.btn_add.pack(side="left",padx=5)
         self.btn_delete=ttk.Button(btn_frame,text="Delete Selected",command=self.handle_delete)
-        self.btn_delete.pack(side="Left",padx=5)
+        self.btn_delete.pack(side="left",padx=5)
         self.btn_clear=ttk.Button(btn_frame,text="Clear Feilds",command=self.clear_entries)
         self.btn_clear.pack(side="left",padx=5)
         self.btn_stats=ttk.Button(btn_frame,text="View Stats",command=self.handle_stats)
@@ -163,7 +163,7 @@ class HabitTrackerGUI:
         self.tree.pack(fill="both",expand=True)
 
         self.stats_frame =ttk.LabelFrame(self.root,text="NumPy statistics Dashboard",padding=10)
-        self.stats_frame.pack=(fill="x",padx=15,pady=10)
+        self.stats_frame.pack(fill="x",padx=15,pady=10)
         self.lbl_dashboard=ttk.Label(self.stats_frame,text="No stats yet. Click'View Stats'.",font=("Arial",10,"italic"),justify="left",)
         self.lbl_dashboard.pack(anchor="w")
 
@@ -220,7 +220,7 @@ class HabitTrackerGUI:
             return
         summary_text=(
             f"Avg Sleep:{metrics['avg_sleep']:.2f} hrs | "
-            f"Max Sleep":{metrics['max_sleep']:.1f} hrs | "
+            f"Max Sleep:{metrics['max_sleep']:.1f} hrs | "
             f"Sleep std dev:{metrics['std_sleep']:.2f}\n"
             f"Avg water:{metrics['avg_water']:.2f} L | "
             f"Max water:{metrics['max_water']:.1f} L \n"
@@ -228,7 +228,27 @@ class HabitTrackerGUI:
             f"Median exercise:{metrics['median_exercise']:.1f} mins |"
             f"Total exercise:{metrics['total_exercise']:.0f} mins "    
         )
-        self.lbl_dashboard.config(text=summary_text, font=("Courier",9,"bold"))         
+        self.lbl_dashboard.config(text=summary_text, font=("Courier",9,"bold"))   
+    def refresh_table(self):
+        """Clears and repopulates the Treeview from the manager's data """
+        for row in self.tree.get_children():
+            self.tree.delete(row)
+        for h in self.manager.habits:
+                self.tree.insert("","end", values=(h.date,h.sleep,h.water,h.exercise))
+
+    def clear_entries(self):
+        """Clears all input fields"""
+        self.entry_date.delete(0, tk.END)
+        self.entry_sleep.delete(0,tk.END)
+        self.entry_water.delete(0, tk.END)
+        self.entry_exercise.delete(0,tk.END)
+
+if  __name__=="__main__":
+    root_window = tk.Tk()
+    app= HabitTrackerGUI(root_window)
+    root_window.mainloop()
+
+
 
 
 
