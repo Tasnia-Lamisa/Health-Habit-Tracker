@@ -192,9 +192,9 @@ class HabitTrackerGUI:
             self.clear_entries()
             messagebox.showinfo("success",f"Record added for{date_str}!")
         except ValueError as err:
-            messagebox.showerror("iNvalid Inpur", str(err))
+            messagebox.showerror("iNvalid Input", str(err))
     def handle_delete(self):
-        """Deletes the selected row from yhe table and backend"""
+        """Deletes the selected row from the table and backend"""
         selected_item=self.tree.selection()
         if not selected_item:
             messagebox.showwarning("Selection Required","Please select a row to delete first.")
