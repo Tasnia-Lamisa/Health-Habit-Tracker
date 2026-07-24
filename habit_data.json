@@ -10,5 +10,11 @@
         "sleep": 8.0,
         "water": 3.0,
         "exercise": 40
+    },
+    {
+        "date": "2026-07-13",
+        "sleep": 14.0,
+        "water": 44.0,
+        "exercise": 22222
     }
 ]

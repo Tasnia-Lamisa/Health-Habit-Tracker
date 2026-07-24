@@ -182,8 +182,8 @@ class HabitTrackerGUI:
                 raise ValueError("sleep hours must in between 0 and 24")
             if water_val < 0:
                 raise ValueError("water intake cant be negative")
-            if exercise_val <0:
-                raise ValueError("exercise minutes cant be negative")
+            if not(0<exercise_val <1440):
+                raise ValueError("Please input correct duration of exercise")
             
 
 
