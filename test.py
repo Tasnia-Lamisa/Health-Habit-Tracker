@@ -228,7 +228,27 @@ class HabitTrackerGUI:
             f"Median exercise:{metrics['median_exercise']:.1f} mins |"
             f"Total exercise:{metrics['total_exercise']:.0f} mins "    
         )
-        self.lbl_dashboard.config(text=summary_text, font=("Courier",9,"bold"))         
+        self.lbl_dashboard.config(text=summary_text, font=("Courier",9,"bold"))   
+    def refresh_table(self):
+        """Clears and repopulates the Treeview from the manager's data """
+        for row in self.tree.get_children:
+            self.tree.delete(row)
+            for h in self.manager.habits:
+                self.tree.insert("","end", values=(h.date,h.sleep,h.water,h.exercise))
+
+    def clear_entries(self):
+        """Clears all input fields"""
+        self.entry_date.delete(0, tk.END)
+        self.entry_sleep.delete(0,tk.END)
+        self.entry_water.delete(0, tk.END)
+        self.entry_exercise.delete(0,tk.END)
+
+if  __name__=="__main__":
+    root_window = tk.Tk()
+    app= HabitTrackerGUI(root_window)
+    root_window.mainloop()
+
+
 
 
 
