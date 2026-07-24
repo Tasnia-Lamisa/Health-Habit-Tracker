@@ -143,7 +143,7 @@ class HabitTrackerGUI:
         self.btn_add.pack(side="left",padx=5)
         self.btn_delete=ttk.Button(btn_frame,text="Delete Selected",command=self.handle_delete)
         self.btn_delete.pack(side="left",padx=5)
-        self.btn_clear=ttk.Button(btn_frame,text="Clear Feilds",command=self.clear_entries)
+        self.btn_clear=ttk.Button(btn_frame,text="Clear Fields",command=self.clear_entries)
         self.btn_clear.pack(side="left",padx=5)
         self.btn_stats=ttk.Button(btn_frame,text="View Stats",command=self.handle_stats)
         self.btn_stats.pack(side="left",padx=5)
