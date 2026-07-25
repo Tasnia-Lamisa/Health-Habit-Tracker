@@ -85,11 +85,11 @@ class Manager:
             with open(self.filename, "r") as f:
                 raw_data = json.load(f)
                 for items in raw_data:
-                    habit_obj = habit(
-                        item["date"], item["sleep"], item["exercise"]
+                    habit_obj = Habit(
+                        items["date"], items["sleep"],items["water"], items["exercise"]
                     )
                     self.habits.append(habit_obj)
-                    self.dates_set.add(item["date"])
+                    self.dates_set.add(items["date"])
         except (json.JSONDecodeError, KeyError):
             messagebox.showwarning(
                 "Corrupted File", "Data file was unreadable. Starting clean."
@@ -143,7 +143,7 @@ class HabitTrackerGUI:
         self.btn_add.pack(side="left",padx=5)
         self.btn_delete=ttk.Button(btn_frame,text="Delete Selected",command=self.handle_delete)
         self.btn_delete.pack(side="left",padx=5)
-        self.btn_clear=ttk.Button(btn_frame,text="Clear Feilds",command=self.clear_entries)
+        self.btn_clear=ttk.Button(btn_frame,text="Clear Fields",command=self.clear_entries)
         self.btn_clear.pack(side="left",padx=5)
         self.btn_stats=ttk.Button(btn_frame,text="View Stats",command=self.handle_stats)
         self.btn_stats.pack(side="left",padx=5)
@@ -182,8 +182,8 @@ class HabitTrackerGUI:
                 raise ValueError("sleep hours must in between 0 and 24")
             if water_val < 0:
                 raise ValueError("water intake cant be negative")
-            if exercise_val <0:
-                raise ValueError("exercise minutes cant be negative")
+            if not(0<exercise_val <1440):
+                raise ValueError("Please input correct duration of exercise")
             
 
 
@@ -192,9 +192,9 @@ class HabitTrackerGUI:
             self.clear_entries()
             messagebox.showinfo("success",f"Record added for{date_str}!")
         except ValueError as err:
-            messagebox.showerror("iNvalid Inpur", str(err))
+            messagebox.showerror("iNvalid Input", str(err))
     def handle_delete(self):
-        """Deletes the selected row from yhe table and backend"""
+        """Deletes the selected row from the table and backend"""
         selected_item=self.tree.selection()
         if not selected_item:
             messagebox.showwarning("Selection Required","Please select a row to delete first.")
